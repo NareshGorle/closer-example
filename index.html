@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>closer Examaple</title>
+    <style>
+        *{
+            margin: 0 auto;
+            margin-top: 40px;
+            text-align: center;
+        }
+        button{font-size: 18px;padding: 10px 20px; margin: 10px;}
+        #output{margin-top: 20px; font-size: 24px;}
+    </style>
+</head>
+<body>
+    <button  id="incrementBtn">Increment</button>
+    <button  id="resetBtn">reset</button>
+    <div id="output">Count:0</div>
+</body>
+<script>
+    const increment = document.getElementById("incrementBtn");
+    const reset = document.getElementById("resetBtn");
+    const output = document.getElementById("output")
+    function createCounter(){
+        let count = 0;
+        return function(){
+          return count++;
+        }
+    }
+    const counter = createCounter();
+     increment.addEventListener('click',function(){
+        output.textContent='Count:'  + + counter()
+     });
+     reset.addEventListener('click',function(){
+        output.textContent = 'Count :0'
+        counter = createCounter();
+     })
+</script>
+</html>
